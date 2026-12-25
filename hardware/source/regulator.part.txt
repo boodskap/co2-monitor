@@ -1,0 +1,13 @@
+partdown 3
+part "3.3 V regulator" {
+  bought
+  designation "MCP1700-3302E/TO regulator with two 10 uF ceramic capacitors, in heat-shrink tube"
+  mass 1 g
+  color "#33363a"
+  // rough: room for the TO-92 part lying down with its capacitors
+  param x = 6 mm in 4..8 mm "Width"
+  param y = 16 mm in 8..18 mm "Length"
+  sketch plan on xy { outline = rect(x, y, corner: 1 mm) }
+  body = extrude(plan, 4.6 mm)
+  frame foot = place(body.bottom, at: [0, 0])
+}

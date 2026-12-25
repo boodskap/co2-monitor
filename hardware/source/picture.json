@@ -1,0 +1,68 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "radio": "xiao_radio",
+  "cell": "lipo",
+  "charger": "board",
+  "sensor": "board",
+  "regulator": "black",
+  "pack": "blue",
+  "cover": "teal"
+ },
+ "exploded": {
+  "rows": [
+   "pack",
+   [
+    "charger",
+    "cell"
+   ],
+   "cover",
+   "lid",
+   [
+    "sensor",
+    "regulator",
+    "radio"
+   ],
+   "case"
+  ],
+  "labels": {
+   "pack": [
+    "Battery pack",
+    "printed, with latch"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh, protected"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "lid": [
+    "Lid with vents",
+    "printed"
+   ],
+   "sensor": [
+    "CO2 sensor board",
+    "Sensirion SCD41"
+   ],
+   "regulator": [
+    "3.3 V regulator",
+    "MCP1700, with 2 capacitors"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "case": [
+    "Case with vents",
+    "printed"
+   ]
+  }
+ }
+}

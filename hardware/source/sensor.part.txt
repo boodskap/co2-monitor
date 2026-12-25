@@ -1,0 +1,16 @@
+partdown 3
+part "CO2 sensor" {
+  bought
+  designation "Sensirion SCD41 board, I2C"
+  mass 4 g
+  color "#2f6b4f"
+  // rough: size of a common SCD41 board. Any board of up to 27 x 28 mm fits, so yours may differ
+  param x = 24 mm in 12..27 mm "Length"
+  param y = 25.5 mm in 12..28 mm "Width"
+  sketch plan on xy { outline = rect(x, y, corner: 1.5 mm) }
+  board = extrude(plan, 1.6 mm)
+  // The sensor itself, a small metal box with holes in its top
+  sketch chip_plan on board.top { chip = rect(10.1 mm, 10.1 mm, corner: 0.5 mm) }
+  chip = extrude(chip_plan, 6.5 mm)
+  frame foot = place(board.bottom, at: [0, 0])
+}
