@@ -276,6 +276,12 @@ A second pack avoids the gap. You can also charge the pack in place, but the cha
 - **Privacy.** The readings show when people are in a room. To the home receiver they are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the fresh air monitor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 160 x 135 x 75 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 What is **untested**: everything on real hardware. That is the fit of the printed parts, the latch and the contacts, the regulator during the sensor's bursts, the radio's range, the battery life, the accuracy in the case, how fast it follows the room, and how well the weekly correction works at one measurement every 15 minutes.
@@ -311,6 +317,7 @@ What to **improve**:
 | [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
