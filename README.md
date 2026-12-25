@@ -62,7 +62,7 @@ About **₹5,400** before delivery, more than half of it for the CO2 sensor. Pri
 | MCP1700-3302E/TO regulator, 3.3 V, 250 mA | 40 (est.) |
 | Two 10 µF ceramic capacitors, 10 V or more | 20 (est.) |
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
-| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
+| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
 | Wall screws with plugs: 2 pan head of 4 mm with heads under 3.5 mm high, 2 countersunk of 3.5 mm | 30 (est.) |
