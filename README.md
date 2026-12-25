@@ -6,7 +6,7 @@ A small battery sensor that you can print and build yourself. It measures the ca
 |---|---|
 | ![The closed monitor, with vents in the lid and two sides](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 75 × 24 mm.
+The case is 83 × 75 × 24 mm, plus 1.4 mm where the latch holds on.
 
 > [!CAUTION]
 > **This is not a safety alarm.** It measures carbon dioxide, which people breathe out, to help you air a room. It does **not** detect carbon monoxide (CO), smoke, or gas leaks. A low reading does not mean that the air is safe. Near a gas geyser, a heater, a stove, burning charcoal or a generator, use certified alarms and proper ventilation.
@@ -83,6 +83,8 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 | `pack_shell.stl`, `pack_cover.stl` | 1 each, and 1 more of each for a spare pack |
 
 [`fresh_air_plate.3mf`](hardware/fresh_air_plate.3mf) holds all four parts together, and [`fresh_air_monitor.step`](hardware/fresh_air_monitor.step) is for changing them in a CAD program.
+
+**Strength.** The latch, the pack's tabs and its cover were simulated on a computer, for the battery pack and case that our indoor sensors share, in PETG at 40 °C. With the pack pulled at 20 N (about 2 kg), the weakest of them had a factor of 2.4. This is an estimate and not a physical test, and it leaves out falls, poor prints, hotter places and wear. This case has the same latch and slots, but its own vents and inner walls were not simulated. Fix the case to a wall, not to a ceiling: that needs a second hold for the pack.
 
 ## Wiring
 
