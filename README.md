@@ -53,7 +53,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹5,350** before delivery, more than half of it for the CO2 sensor. Prices were in search results from Indian shops in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹5,400** before delivery, more than half of it for the CO2 sensor. Prices were in search results from Indian shops in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -65,15 +65,16 @@ About **₹5,350** before delivery, more than half of it for the CO2 sensor. Pri
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Wall screws with plugs: 2 pan head of 4 mm with heads under 3.5 mm high, 2 countersunk of 3.5 mm | 30 (est.) |
 | About 65 g of PETG or ASA filament | 75 (est.) |
-| Wire, heat-shrink tube, foam and mounting tape, epoxy | 150 (est.) |
+| Wire, heat-shrink tube, foam tape, epoxy | 150 (est.) |
 
 **It has to be the SCD41.** The cheaper SCD40 looks the same but cannot measure on demand, and this program then reports a sensor fault. "eCO2" boards (CCS811, ENS160, SGP30) do not measure CO2 at all. The board needs its own pull-up resistors on SDA and SCL, which boards of this kind normally have. For the regulator, any 3.3 V type for 250 mA or more that itself takes only a few µA will do.
 
 ## Printing
 
 > [!TIP]
-> Measure the spring contacts, the charger board and the battery cell before you print. Their sellers do not state every size. If yours differ, change `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt) and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one. The CO2 board may be up to 27 mm wide and 28 mm long, with no pin headers fitted.
+> Measure the spring contacts, the charger board and the battery cell before you print. Their sellers do not state every size. If yours differ, change `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt) and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one. The CO2 board may be up to 25 mm wide and 28 mm long, with no pin headers fitted.
 
 Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. PLA is not a good choice, because the charger gets warm and the latch bends often.
 
@@ -84,7 +85,10 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 
 [`fresh_air_plate.3mf`](hardware/fresh_air_plate.3mf) holds all four parts together, and [`fresh_air_monitor.step`](hardware/fresh_air_monitor.step) is for changing them in a CAD program.
 
-**Strength.** The latch, the pack's tabs and its cover were simulated on a computer, for the battery pack and case that our indoor sensors share, in PETG at 40 °C. With the pack pulled at 20 N (about 2 kg), the weakest of them had a factor of 2.4. This is an estimate and not a physical test, and it leaves out falls, poor prints, hotter places and wear. This case has the same latch and slots, but its own vents and inner walls were not simulated. Fix the case to a wall, not to a ceiling: that needs a second hold for the pack.
+**Strength.** These are computer simulations in PETG at 40 °C, with a wanted factor of 2. In this case, a pull of 20 N (about 2 kg) on the lid reached a factor of 7.4 with all four wall screws in. With only the two behind the pack, the same kind of case fell below 2, so use all four. The battery pack, its latch and its slots are the ones that our indoor sensors share. There, with the pack pulled at 20 N, the weakest part had a factor of 2.3. None of this is a physical test. It leaves out falls, poor prints, hotter places, wear, and the wall plugs. **Print one pack first and try its latch.** Fix the case to a wall and not to a ceiling, because a ceiling needs a second hold for the pack.
+
+> [!NOTE]
+> The case, the pack shell and the pack cover changed on 25 December 2026. Do not mix them with parts printed from earlier files.
 
 ## Wiring
 
@@ -103,6 +107,45 @@ There is also a [PDF to print](docs/wiring_diagram.pdf).
 | Sensor board SDA | D7 |
 
 The CO2 sensor takes up to 205 mA in short bursts while it measures. It gets a regulator of its own, because it is not clear that the XIAO's 3V3 pin can give that much besides the radio. The regulator's legs are in a different order on other makes, so check the data sheet of yours. Leave the board's other pins open. The radio board uses D1 to D5 and D8 to D10, so leave those free too. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The CO2 sensor stays on its own bought board on the other side of the inner wall, away from the warmth, and gets a plug.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+It measures 37 × 29 mm. It also holds the 3.3 V regulator for the CO2 sensor in its flat form (MCP1700T-3302E/TT) and a transistor that keeps a battery with swapped wires away from the electronics. That transistor is new compared with the hand wiring.
+
+| File in [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| `fresh_air.kicad_pro` | Editing in KiCad 9. `board.py` is the short description that the board was made from |
+| [`fabrication/fresh_air_gerbers.zip`](hardware/pcb/fabrication/fresh_air_gerbers.zip) | The board maker: 2 layers, 1.6 mm, lead-free finish |
+| `fabrication/fresh_air_parts_list.csv`, `fresh_air_placement.csv` | Assembly. Choose the shop's part numbers yourself, and look at the maker's preview for each part's direction |
+| [`fabrication/fresh_air_schematic.pdf`](hardware/pcb/fabrication/fresh_air_schematic.pdf), [`fresh_air_assembly_drawing.pdf`](hardware/pcb/fabrication/fresh_air_assembly_drawing.pdf) | Building and reviewing |
+
+| Plug | Goes to |
+|---|---|
+| J1, JST PH, 2 pins | The spring contacts of the battery pack: + and − |
+| J2, JST XH, 4 pins | The CO2 board: 1 V+, 2 GND, 3 SCL, 4 SDA. The order of the pins on CO2 boards differs, so go by their names |
+
+**Putting the board together**
+
+1. Solder the small parts, or have the board maker do it, and then the two sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on the board with these wires through the two inner holes, marked + and −. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two rows of seven pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery comes near, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. First power it from USB only, without the battery, and load the program. Then check the battery's plus and minus with a meter, and plug it in without USB. Do not connect a battery with swapped wires and USB together: the protection does not cover that.
+6. Check that pin 1 of J2 gives 3.3 V before you connect the CO2 board.
+7. Take the LoRa board off again, because one screw is under it. Cut the soldered pins under the board to 2 mm or less, and fasten it with three **M2 × 5 mm** screws. Longer ones can come through the floor of the case. Then plug the LoRa board on again, the right way round, with its antenna.
+
+The case is the same for both ways of building. The board stands on three posts and a small rest, which the hand-wired parts fit between. In the 3D model it touches nothing else. To connect USB later, take the board out, because the case has no opening for it.
+
+Not confirmed by a maker's drawing: the height of the LoRa board's sockets (we took 8.5 mm), the thickness of both radio boards, and the length of their pins. Measure a kit before you order boards.
 
 ## Loading the firmware
 
@@ -126,18 +169,19 @@ First load the firmware and try everything on the table.
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Solder the two capacitors to the regulator's legs, close to it, and insulate each leg with heat-shrink tube. Before you connect the sensor board, power it and check with a meter that VOUT gives 3.3 V.
-3. Solder everything else as in the wiring diagram, with the battery disconnected, and insulate every joint. All wires between the two chambers go through the gap under the inner wall.
+3. Solder everything else as in the wiring diagram, with the battery disconnected, and insulate every joint. All wires between the two chambers go through the slot in the inner wall. Close the rest of the slot with foam tape.
 4. Stick the sensor board onto its pillar with foam tape. The metal box faces up. Keep tape, glue, water and fingers off its top, because the air goes in there.
-5. Stick in the regulator and the radio on the other side of that wall, with the antenna flat along the outer wall. The wall keeps their warm air away from the sensor. Screw on the lid.
-6. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. No screw or wire end may touch the cell.
-7. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
-8. Put the pack's two tabs into the slots, and press the other end down until it clicks.
+5. Stick in the regulator and the radio on the other side of that wall, with the antenna flat along the outer wall. The wall keeps their warm air away from the sensor. With the [circuit board](#circuit-board), its three screws replace this step.
+6. Fix the case to the wall with all four screws ([where](#where-to-put-it)), and then screw on the lid. The two screws at the ends are under the lid.
+7. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. No screw or wire end may touch the cell.
+8. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
+9. Put the pack's two tabs into the slots, and press the other end down until it clicks.
 
 ## Where to put it
 
 - On a wall in the shade, 1 to 1.5 m up, where people sit or sleep. Not right beside a face: breath on it gives a high reading.
 - Away from windows, fans, the AC and the stove. Direct sun on the sensor disturbs it.
-- Fix it with two screws behind the battery pack, with heads under 5 mm high, or with strong mounting tape. Leave a hand's width free around the vents.
+- Use all four screws: two pan head screws behind the battery pack, with heads under 3.5 mm high, and two countersunk ones beside the electronics, under the lid. Do not rely on mounting tape, because the pack is pulled each time you charge it. Leave a hand's width free around the vents.
 
 ## It needs fresh air once a week
 
@@ -238,7 +282,7 @@ What is **untested**: everything on real hardware. That is the fit of the printe
 
 What to **improve**:
 
-- One circuit board with the radio, the sensor, the regulator and the charger, in place of bought boards and hand soldering.
+- One board with its own certified radio module, the sensor, the regulator and the charger, in place of the [carrier board](#circuit-board) for bought modules.
 - Compare the SCD41 with Sensirion's newer STCC4, which is much cheaper and takes far less power, but is less accurate and needs a humidity sensor beside it.
 - Calibration of each unit against a reference gas in a laboratory, and a way for the owner to calibrate it outdoors at the press of a button.
 - A light on the case, green, yellow and red, that shows the air when somebody presses it.
@@ -264,7 +308,7 @@ What to **improve**:
 |---|---|
 | [`firmware/fresh_air`](firmware/fresh_air) | The program. `fresh_air.ino`, `air_logic.h` and `scd41.h` are about the air. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
