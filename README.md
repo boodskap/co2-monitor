@@ -123,6 +123,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/fresh_air_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 It measures 37 × 29 mm. It also holds the 3.3 V regulator for the CO2 sensor in its flat form (MCP1700T-3302E/TT) and a transistor that keeps a battery with swapped wires away from the electronics. That transistor is new compared with the hand wiring.
 
 | File in [`hardware/pcb`](hardware/pcb) | For |
