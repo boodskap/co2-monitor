@@ -8,6 +8,10 @@ A small battery sensor that you can print and build yourself. It measures the ca
 
 The case is 83 × 75 × 24 mm, plus 1.4 mm where the latch holds on.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!CAUTION]
 > **This is not a safety alarm.** It measures carbon dioxide, which people breathe out, to help you air a room. It does **not** detect carbon monoxide (CO), smoke, or gas leaks. A low reading does not mean that the air is safe. Near a gas geyser, a heater, a stove, burning charcoal or a generator, use certified alarms and proper ventilation.
 
@@ -112,9 +116,7 @@ The CO2 sensor takes up to 205 mA in short bursts while it measures. It gets a r
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#fresh-air-monitor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The CO2 sensor stays on its own bought board on the other side of the inner wall, away from the warmth, and gets a plug.
 
